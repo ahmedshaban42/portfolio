@@ -116,6 +116,8 @@
   .contact p { color: var(--ink-2); margin: 10px 0 24px; }
   .contact .cta { justify-content: center; }
   footer { text-align: center; color: var(--ink-2); font-size: 13px; padding-bottom: 36px; }
+  .visitors { margin-top: 12px; font-size: 13px; color: var(--ink-2); }
+  .visitors b { color: var(--accent); font-weight: 600; font-variant-numeric: tabular-nums; }
 
   @media (max-width: 720px) {
     .hero { flex-direction: column; align-items: flex-start; gap: 28px; min-height: 0; padding-top: 40px; }
@@ -237,7 +239,12 @@
     </div>
   </section>
 
-  <footer>Projects and links checked November 2026.</footer>
+  <footer>
+    Projects and links checked November 2026.
+    <div class="visitors" id="visitors" hidden>
+      <b id="visitors-views">—</b> views · <b id="visitors-people">—</b> visitors
+    </div>
+  </footer>
 
 </div>
 <script>
@@ -247,5 +254,21 @@
   document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
   { const e = document.getElementById('eml'); if (e) e.textContent = e.dataset.e + '@' + e.dataset.d; }
 </script>
+<script>
+  // Visitor counter: one POST per page load, then show the totals from /api/visitors.
+  (async () => {
+    try {
+      const res = await fetch('/api/visitors', { method: 'POST', cache: 'no-store' });
+      if (!res.ok) return;
+      const { views, visitors } = await res.json();
+      document.getElementById('visitors-views').textContent = views.toLocaleString('en-US');
+      document.getElementById('visitors-people').textContent = visitors.toLocaleString('en-US');
+      document.getElementById('visitors').hidden = false;
+    } catch (_) {
+      // The counter is cosmetic: if anything fails, the page stays exactly as it is.
+    }
+  })();
+</script>
 </body>
 </html>
+

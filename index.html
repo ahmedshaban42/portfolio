@@ -227,7 +227,7 @@
 
   <section class="contact reveal">
     <h2>Get in touch</h2>
-    <p><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="97f6fffaf2f3a3a3a2a2fff8d7f0faf6fefbb9f4f8fa">[email&#160;protected]</a></p>
+    <p><a id="eml" href="#contact-email" data-e="ahmed4455ho" data-d="gmail.com" onclick="this.href='mailto:'+this.dataset.e+'@'+this.dataset.d" style="color:var(--ink-2)"></a></p>
     <div class="cta">
       <a class="btn primary" href="#contact-email" data-e="ahmed4455ho" data-d="gmail.com" onclick="this.href='mailto:'+this.dataset.e+'@'+this.dataset.d">Email me</a>
       <a class="btn" href="https://github.com/ahmedshaban42">GitHub</a>
@@ -238,11 +238,12 @@
   <footer>Projects and links checked November 2026.</footer>
 
 </div>
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+<script>
   const io = new IntersectionObserver((entries) => {
     for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
   }, { threshold: 0.12 });
   document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+  { const e = document.getElementById('eml'); if (e) e.textContent = e.dataset.e + '@' + e.dataset.d; }
 </script>
 </body>
 </html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ahmed Shaban — Backend Developer</title>
+<meta name="description" content="Junior backend developer based in Egypt. I build REST and GraphQL APIs with Node.js, Express and TypeScript. Open to remote roles and relocation.">
+<style>
+  :root {
+    --bg: #0b1119;
+    --panel: rgba(22, 30, 41, .82);
+    --panel-solid: #151e29;
+    --ink: #eaf1f6;
+    --ink-2: #9db0bf;
+    --line: #26323f;
+    --accent: #54c2a5;
+    --accent-2: #6ea8fe;
+    --accent-ink: #07231c;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+
+  /* animated background */
+  .bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: var(--bg); }
+  .blob { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .35; }
+  .blob.a { width: 480px; height: 480px; background: #155e4b; top: -120px; left: -120px; animation: drift1 18s ease-in-out infinite alternate; }
+  .blob.b { width: 420px; height: 420px; background: #1d3a6e; bottom: -100px; right: -100px; animation: drift2 22s ease-in-out infinite alternate; }
+  .blob.c { width: 300px; height: 300px; background: #3a2a63; top: 40%; left: 60%; animation: drift1 26s ease-in-out infinite alternate-reverse; }
+  @keyframes drift1 { from { transform: translate(0,0) scale(1); } to { transform: translate(90px,60px) scale(1.15); } }
+  @keyframes drift2 { from { transform: translate(0,0) scale(1.1); } to { transform: translate(-80px,-70px) scale(1); } }
+
+  .wrap { max-width: 940px; margin: 0 auto; padding: 0 22px; }
+
+  /* hero */
+  .hero { min-height: 92vh; display: flex; align-items: center; gap: 48px; padding: 48px 0; }
+  .hero img {
+    width: 300px; border-radius: 24px; border: 1px solid var(--line); flex-shrink: 0;
+    box-shadow: 0 0 0 1px rgba(84,194,165,.25), 0 24px 60px -20px rgba(84,194,165,.35);
+    animation: float 6s ease-in-out infinite, rise .9s cubic-bezier(.2,.7,.3,1) both;
+  }
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+  @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .hero > div { animation: rise .9s .15s cubic-bezier(.2,.7,.3,1) both; }
+  .role {
+    color: var(--accent); font-weight: 700; font-size: 14px; letter-spacing: .14em;
+    text-transform: uppercase; margin-bottom: 12px;
+  }
+  h1 {
+    font-size: 52px; line-height: 1.05; letter-spacing: -0.025em; margin-bottom: 16px;
+    background: linear-gradient(100deg, #fff 30%, var(--accent) 70%, var(--accent-2));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero p { color: var(--ink-2); font-size: 18px; max-width: 46ch; margin-bottom: 22px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+  .tag { font-size: 13px; color: var(--ink-2); border: 1px solid var(--line); border-radius: 999px; padding: 5px 13px; background: rgba(21,30,41,.6); }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-block; text-decoration: none; font-weight: 600; font-size: 15px;
+    padding: 11px 22px; border-radius: 12px; border: 1px solid var(--line); color: var(--ink);
+    background: rgba(21,30,41,.6); transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  }
+  .btn:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: 0 8px 24px -8px rgba(84,194,165,.4); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .btn.primary:hover { box-shadow: 0 8px 28px -6px rgba(84,194,165,.55); }
+
+  /* scroll reveal */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.3,1); }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .blob, .hero img { animation: none; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  section { margin-bottom: 84px; }
+  h2 { font-size: 30px; letter-spacing: -0.015em; margin-bottom: 6px; }
+  h2::before { content: ""; display: block; width: 42px; height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); margin-bottom: 14px; }
+  .sub { color: var(--ink-2); font-size: 15px; margin-bottom: 30px; }
+
+  .about p { color: var(--ink-2); max-width: 62ch; margin-bottom: 26px; }
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .fact { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; backdrop-filter: blur(6px); }
+  .fact .k { font-size: 12px; color: var(--accent); text-transform: uppercase; letter-spacing: .08em; font-weight: 700; margin-bottom: 4px; }
+  .fact .v { font-size: 15px; }
+
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 18px;
+    padding: 24px 26px; display: flex; flex-direction: column; gap: 12px; backdrop-filter: blur(6px);
+    transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+  }
+  .card:hover { transform: translateY(-5px); border-color: rgba(84,194,165,.6); box-shadow: 0 18px 44px -18px rgba(0,0,0,.7), 0 0 0 1px rgba(84,194,165,.25); }
+  .card h3 { font-size: 19px; }
+  .stack { display: flex; flex-wrap: wrap; gap: 6px; }
+  .stack span { font-size: 12px; color: var(--accent); background: rgba(84,194,165,.1); border: 1px solid rgba(84,194,165,.22); border-radius: 6px; padding: 3px 9px; }
+  .card p { color: var(--ink-2); font-size: 14.5px; flex-grow: 1; }
+  .card a { color: var(--ink); font-size: 14px; font-weight: 600; text-decoration: none; transition: color .15s; }
+  .card a:hover { color: var(--accent); }
+
+  .skills { display: flex; flex-wrap: wrap; gap: 12px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 9px; background: var(--panel);
+    border: 1px solid var(--line); border-radius: 12px; padding: 10px 16px; font-size: 14.5px;
+    transition: transform .18s ease, border-color .18s ease;
+  }
+  .chip:hover { transform: translateY(-3px); border-color: var(--accent); }
+  .chip .ico { width: 20px; height: 20px; fill: var(--accent); flex-shrink: 0; }
+
+  .contact { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 44px 32px; text-align: center; backdrop-filter: blur(6px); }
+  .contact h2::before { margin-left: auto; margin-right: auto; }
+  .contact p { color: var(--ink-2); margin: 10px 0 24px; }
+  .contact .cta { justify-content: center; }
+  footer { text-align: center; color: var(--ink-2); font-size: 13px; padding-bottom: 36px; }
+
+  @media (max-width: 720px) {
+    .hero { flex-direction: column; align-items: flex-start; gap: 28px; min-height: 0; padding-top: 40px; }
+    .hero img { width: 100%; max-width: 340px; }
+    h1 { font-size: 38px; }
+    .facts, .cards { grid-template-columns: 1fr; }
+    section { margin-bottom: 64px; }
+  }
+</style>
+</head>
+<body>
+<div class="bg"><div class="blob a"></div><div class="blob b"></div><div class="blob c"></div></div>
+<div class="wrap">
+
+  <header class="hero">
+    <img src="portrait.jpg" alt="Ahmed Shaban in a dark blazer, standing by the sea at sunset">
+    <div>
+      <div class="role">Backend Developer · Node.js</div>
+      <h1>Ahmed Shaban</h1>
+      <p>Junior backend developer based in Egypt. I build REST and GraphQL APIs with Node.js, Express and TypeScript, and I am open to remote roles and relocation.</p>
+      <div class="tags">
+        <span class="tag">Egypt</span><span class="tag">Open to remote</span><span class="tag">Open to relocation</span>
+      </div>
+      <div class="cta">
+        <a class="btn primary" href="/cdn-cgi/l/email-protection#d4b5bcb9b1b0e0e0e1e1bcbb94b3b9b5bdb8fab7bbb9">Email me</a>
+        <a class="btn" href="https://github.com/ahmedshaban42">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/ahmed-shaban-9896a4242">LinkedIn</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="about reveal">
+    <h2>About</h2>
+    <p class="sub">How I got here</p>
+    <p>Computer science graduate who went straight into backend development: a seven-month Node.js diploma at Route Academy, then a backend internship, then six shipped API projects. I also run my own business, so deadlines and clients are not new to me.</p>
+    <div class="facts">
+      <div class="fact"><div class="k">Degree</div><div class="v">B.Sc. Computer Science, Ahram Canadian University (2020 – 2024)</div></div>
+      <div class="fact"><div class="k">Diploma</div><div class="v">Node.js backend, Route Academy (Oct 2024 – Apr 2025)</div></div>
+      <div class="fact"><div class="k">Internship</div><div class="v">Backend intern, codei (Jan – Mar 2025)</div></div>
+      <div class="fact"><div class="k">Location</div><div class="v">Egypt · open to remote work and relocation</div></div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <h2>Projects</h2>
+    <p class="sub">Four shipped backend systems, code on GitHub</p>
+    <div class="cards">
+      <div class="card">
+        <h3>Job Search App</h3>
+        <div class="stack"><span>Node.js</span><span>Express</span><span>GraphQL + REST</span><span>MongoDB</span></div>
+        <p>Job platform API with three roles (seeker, employer, admin), applications, and email notifications.</p>
+        <a href="https://github.com/ahmedshaban42/Job-Search-App">Code on GitHub →</a>
+      </div>
+      <div class="card">
+        <h3>MediBook</h3>
+        <div class="stack"><span>Node.js</span><span>Express</span><span>MySQL</span></div>
+        <p>Medical appointment booking API with patient, doctor and admin roles, conflict-free scheduling, OTP verification and ratings.</p>
+        <a href="https://github.com/ahmedshaban42/MediBook">Code on GitHub →</a>
+      </div>
+      <div class="card">
+        <h3>Advanced Social App</h3>
+        <div class="stack"><span>Node.js</span><span>Express</span><span>MongoDB</span><span>Socket.IO</span></div>
+        <p>Social platform API with JWT, Google and OTP sign-in, posts, comments, reactions and real-time chat.</p>
+        <a href="https://github.com/ahmedshaban42/Advanced-Social-App">Code on GitHub →</a>
+      </div>
+      <div class="card">
+        <h3>Saraha App</h3>
+        <div class="stack"><span>Node.js</span><span>Express</span><span>JWT</span><span>OTP</span></div>
+        <p>Anonymous messaging API: anyone can send a message, the receiver never sees who sent it.</p>
+        <a href="https://github.com/ahmedshaban42/saraha-app">Code on GitHub →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <h2>More on GitHub</h2>
+    <p class="sub">Two more projects worth a look</p>
+    <div class="cards">
+      <div class="card">
+        <h3>meta-task</h3>
+        <div class="stack"><span>Node.js</span><span>Sequelize</span><span>MySQL</span></div>
+        <p>Secure task management API with JWT access and refresh tokens, rate limiting and audit logging.</p>
+        <a href="https://github.com/ahmedshaban42/meta-task">Code on GitHub →</a>
+      </div>
+      <div class="card">
+        <h3>Codei-task</h3>
+        <div class="stack"><span>Node.js</span><span>Express</span><span>MongoDB</span><span>Cloudinary</span></div>
+        <p>Courses REST API with email-OTP sign up, JWT login and image upload. Live demo at codei-task.vercel.app.</p>
+        <a href="https://github.com/ahmedshaban42/Codei-task">Code on GitHub →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <h2>Skills</h2>
+    <p class="sub">What I work with</p>
+    <div class="skills">
+        <span class="chip"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Node.js</title><path d="M11.998,24c-0.321,0-0.641-0.084-0.922-0.247l-2.936-1.737c-0.438-0.245-0.224-0.332-0.08-0.383 c0.585-0.203,0.703-0.25,1.328-0.604c0.065-0.037,0.151-0.023,0.218,0.017l2.256,1.339c0.082,0.045,0.197,0.045,0.272,0l8.795-5.076 c0.082-0.047,0.134-0.141,0.134-0.238V6.921c0-0.099-0.053-0.192-0.137-0.242l-8.791-5.072c-0.081-0.047-0.189-0.047-0.271,0 L3.075,6.68C2.99,6.729,2.936,6.825,2.936,6.921v10.15c0,0.097,0.054,0.189,0.139,0.235l2.409,1.392 c1.307,0.654,2.108-0.116,2.108-0.89V7.787c0-0.142,0.114-0.253,0.256-0.253h1.115c0.139,0,0.255,0.112,0.255,0.253v10.021 c0,1.745-0.95,2.745-2.604,2.745c-0.508,0-0.909,0-2.026-0.551L2.28,18.675c-0.57-0.329-0.922-0.945-0.922-1.604V6.921 c0-0.659,0.353-1.275,0.922-1.603l8.795-5.082c0.557-0.315,1.296-0.315,1.848,0l8.794,5.082c0.57,0.329,0.924,0.944,0.924,1.603 v10.15c0,0.659-0.354,1.273-0.924,1.604l-8.794,5.078C12.643,23.916,12.324,24,11.998,24z M19.099,13.993 c0-1.9-1.284-2.406-3.987-2.763c-2.731-0.361-3.009-0.548-3.009-1.187c0-0.528,0.235-1.233,2.258-1.233 c1.807,0,2.473,0.389,2.747,1.607c0.024,0.115,0.129,0.199,0.247,0.199h1.141c0.071,0,0.138-0.031,0.186-0.081 c0.048-0.054,0.074-0.123,0.067-0.196c-0.177-2.098-1.571-3.076-4.388-3.076c-2.508,0-4.004,1.058-4.004,2.833 c0,1.925,1.488,2.457,3.895,2.695c2.88,0.282,3.103,0.703,3.103,1.269c0,0.983-0.789,1.402-2.642,1.402 c-2.327,0-2.839-0.584-3.011-1.742c-0.02-0.124-0.126-0.215-0.253-0.215h-1.137c-0.141,0-0.254,0.112-0.254,0.253 c0,1.482,0.806,3.248,4.655,3.248C17.501,17.007,19.099,15.91,19.099,13.993z"/></svg>Node.js</span>
+        <span class="chip"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Express</title><path d="M24 18.588a1.529 1.529 0 01-1.895-.72l-3.45-4.771-.5-.667-4.003 5.444a1.466 1.466 0 01-1.802.708l5.158-6.92-4.798-6.251a1.595 1.595 0 011.9.666l3.576 4.83 3.596-4.81a1.435 1.435 0 011.788-.668L21.708 7.9l-2.522 3.283a.666.666 0 000 .994l4.804 6.412zM.002 11.576l.42-2.075c1.154-4.103 5.858-5.81 9.094-3.27 1.895 1.489 2.368 3.597 2.275 5.973H1.116C.943 16.447 4.005 19.009 7.92 17.7a4.078 4.078 0 002.582-2.876c.207-.666.548-.78 1.174-.588a5.417 5.417 0 01-2.589 3.957 6.272 6.272 0 01-7.306-.933 6.575 6.575 0 01-1.64-3.858c0-.235-.08-.455-.134-.666A88.33 88.33 0 010 11.577zm1.127-.286h9.654c-.06-3.076-2.001-5.258-4.59-5.278-2.882-.04-4.944 2.094-5.071 5.264z"/></svg>Express.js</span>
+        <span class="chip"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>TypeScript</title><path d="M1.125 0C.502 0 0 .502 0 1.125v21.75C0 23.498.502 24 1.125 24h21.75c.623 0 1.125-.502 1.125-1.125V1.125C24 .502 23.498 0 22.875 0zm17.363 9.75c.612 0 1.154.037 1.627.111a6.38 6.38 0 0 1 1.306.34v2.458a3.95 3.95 0 0 0-.643-.361 5.093 5.093 0 0 0-.717-.26 5.453 5.453 0 0 0-1.426-.2c-.3 0-.573.028-.819.086a2.1 2.1 0 0 0-.623.242c-.17.104-.3.229-.393.374a.888.888 0 0 0-.14.49c0 .196.053.373.156.529.104.156.252.304.443.444s.423.276.696.41c.273.135.582.274.926.416.47.197.892.407 1.266.628.374.222.695.473.963.753.268.279.472.598.614.957.142.359.214.776.214 1.253 0 .657-.125 1.21-.373 1.656a3.033 3.033 0 0 1-1.012 1.085 4.38 4.38 0 0 1-1.487.596c-.566.12-1.163.18-1.79.18a9.916 9.916 0 0 1-1.84-.164 5.544 5.544 0 0 1-1.512-.493v-2.63a5.033 5.033 0 0 0 3.237 1.2c.333 0 .624-.03.872-.09.249-.06.456-.144.623-.25.166-.108.29-.234.373-.38a1.023 1.023 0 0 0-.074-1.089 2.12 2.12 0 0 0-.537-.5 5.597 5.597 0 0 0-.807-.444 27.72 27.72 0 0 0-1.007-.436c-.918-.383-1.602-.852-2.053-1.405-.45-.553-.676-1.222-.676-2.005 0-.614.123-1.141.369-1.582.246-.441.58-.804 1.004-1.089a4.494 4.494 0 0 1 1.47-.629 7.536 7.536 0 0 1 1.77-.201zm-15.113.188h9.563v2.166H9.506v9.646H6.789v-9.646H3.375z"/></svg>TypeScript</span>
+        <span class="chip"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>GraphQL</title><path d="M12.002 0a2.138 2.138 0 1 0 0 4.277 2.138 2.138 0 1 0 0-4.277zm8.54 4.931a2.138 2.138 0 1 0 0 4.277 2.138 2.138 0 1 0 0-4.277zm0 9.862a2.138 2.138 0 1 0 0 4.277 2.138 2.138 0 1 0 0-4.277zm-8.54 4.931a2.138 2.138 0 1 0 0 4.276 2.138 2.138 0 1 0 0-4.276zm-8.542-4.93a2.138 2.138 0 1 0 0 4.276 2.138 2.138 0 1 0 0-4.277zm0-9.863a2.138 2.138 0 1 0 0 4.277 2.138 2.138 0 1 0 0-4.277zm8.542-3.378L2.953 6.777v10.448l9.049 5.224 9.047-5.224V6.777zm0 1.601 7.66 13.27H4.34zm-1.387.371L3.97 15.037V7.363zm2.774 0 6.646 3.838v7.674zM5.355 17.44h13.293l-6.646 3.836z"/></svg>GraphQL</span>
+        <span class="chip"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>MongoDB</title><path d="M17.193 9.555c-1.264-5.58-4.252-7.414-4.573-8.115-.28-.394-.53-.954-.735-1.44-.036.495-.055.685-.523 1.184-.723.566-4.438 3.682-4.74 10.02-.282 5.912 4.27 9.435 4.888 9.884l.07.05A73.49 73.49 0 0111.91 24h.481c.114-1.032.284-2.056.51-3.07.417-.296.604-.463.85-.693a11.342 11.342 0 003.639-8.464c.01-.814-.103-1.662-.197-2.218zm-5.336 8.195s0-8.291.275-8.29c.213 0 .49 10.695.49 10.695-.381-.045-.765-1.76-.765-2.405z"/></svg>MongoDB</span>
+        <span class="chip"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>MySQL</title><path d="M16.405 5.501c-.115 0-.193.014-.274.033v.013h.014c.054.104.146.18.214.273.054.107.1.214.154.32l.014-.015c.094-.066.14-.172.14-.333-.04-.047-.046-.094-.08-.14-.04-.067-.126-.1-.18-.153zM5.77 18.695h-.927a50.854 50.854 0 00-.27-4.41h-.008l-1.41 4.41H2.45l-1.4-4.41h-.01a72.892 72.892 0 00-.195 4.41H0c.055-1.966.192-3.81.41-5.53h1.15l1.335 4.064h.008l1.347-4.064h1.095c.242 2.015.384 3.86.428 5.53zm4.017-4.08c-.378 2.045-.876 3.533-1.492 4.46-.482.716-1.01 1.073-1.583 1.073-.153 0-.34-.046-.566-.138v-.494c.11.017.24.026.386.026.268 0 .483-.075.647-.222.197-.18.295-.382.295-.605 0-.155-.077-.47-.23-.944L6.23 14.615h.91l.727 2.36c.164.536.233.91.205 1.123.4-1.064.678-2.227.835-3.483zm12.325 4.08h-2.63v-5.53h.885v4.85h1.745zm-3.32.135l-1.016-.5c.09-.076.177-.158.255-.25.433-.506.648-1.258.648-2.253 0-1.83-.718-2.746-2.155-2.746-.704 0-1.254.232-1.65.697-.43.508-.646 1.256-.646 2.245 0 .972.19 1.686.574 2.14.35.41.877.615 1.583.615.264 0 .506-.033.725-.098l1.325.772.36-.622zM15.5 17.588c-.225-.36-.337-.94-.337-1.736 0-1.393.424-2.09 1.27-2.09.443 0 .77.167.977.5.224.362.336.936.336 1.723 0 1.404-.424 2.108-1.27 2.108-.445 0-.77-.167-.978-.5zm-1.658-.425c0 .47-.172.856-.516 1.156-.344.3-.803.45-1.384.45-.543 0-1.064-.172-1.573-.515l.237-.476c.438.22.833.328 1.19.328.332 0 .593-.073.783-.22a.754.754 0 00.3-.615c0-.33-.23-.61-.648-.845-.388-.213-1.163-.657-1.163-.657-.422-.307-.632-.636-.632-1.177 0-.45.157-.81.47-1.085.315-.278.72-.415 1.22-.415.512 0 .98.136 1.4.41l-.213.476a2.726 2.726 0 00-1.064-.23c-.283 0-.502.068-.654.206a.685.685 0 00-.248.524c0 .328.234.61.666.85.393.215 1.187.67 1.187.67.433.305.648.63.648 1.168zm9.382-5.852c-.535-.014-.95.04-1.297.188-.1.04-.26.04-.274.167.055.053.063.14.11.214.08.134.218.313.346.407.14.11.28.216.427.31.26.16.555.255.81.416.145.094.293.213.44.313.073.05.12.14.214.172v-.02c-.046-.06-.06-.147-.105-.214-.067-.067-.134-.127-.2-.193a3.223 3.223 0 00-.695-.675c-.214-.146-.682-.35-.77-.595l-.013-.014c.146-.013.32-.066.46-.106.227-.06.435-.047.67-.106.106-.027.213-.06.32-.094v-.06c-.12-.12-.21-.283-.334-.395a8.867 8.867 0 00-1.104-.823c-.21-.134-.476-.22-.697-.334-.08-.04-.214-.06-.26-.127-.12-.146-.19-.34-.275-.514a17.69 17.69 0 01-.547-1.163c-.12-.262-.193-.523-.34-.763-.69-1.137-1.437-1.826-2.586-2.5-.247-.14-.543-.2-.856-.274-.167-.008-.334-.02-.5-.027-.11-.047-.216-.174-.31-.235-.38-.24-1.364-.76-1.644-.072-.18.434.267.862.422 1.082.115.153.26.328.34.5.047.116.06.235.107.356.106.294.207.622.347.897.073.14.153.287.247.413.054.073.146.107.167.227-.094.136-.1.334-.154.5-.24.757-.146 1.693.194 2.25.107.166.362.534.703.393.3-.12.234-.5.32-.835.02-.08.007-.133.048-.187v.015c.094.188.188.367.274.555.206.328.566.668.867.895.16.12.287.328.487.402v-.02h-.015c-.043-.058-.1-.086-.154-.133a3.445 3.445 0 01-.35-.4 8.76 8.76 0 01-.747-1.218c-.11-.21-.202-.436-.29-.643-.04-.08-.04-.2-.107-.24-.1.146-.247.273-.32.453-.127.288-.14.642-.188 1.01-.027.007-.014 0-.027.014-.214-.052-.287-.274-.367-.46-.2-.475-.233-1.238-.06-1.785.047-.14.247-.582.167-.716-.042-.127-.174-.2-.247-.303a2.478 2.478 0 01-.24-.427c-.16-.374-.24-.788-.414-1.162-.08-.173-.22-.354-.334-.513-.127-.18-.267-.307-.368-.52-.033-.073-.08-.194-.027-.274.014-.054.042-.075.094-.09.088-.072.335.022.422.062.247.1.455.194.662.334.094.066.195.193.315.226h.14c.214.047.455.014.655.073.355.114.675.28.962.46a5.953 5.953 0 012.085 2.286c.08.154.115.295.188.455.14.33.313.663.455.982.14.315.275.636.476.897.1.14.502.213.682.286.133.06.34.115.46.188.23.14.454.3.67.454.11.076.443.243.463.378z"/></svg>MySQL</span>
+        <span class="chip"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>JSON Web Tokens</title><path d="M10.2 0v6.456L12 8.928l1.8-2.472V0zm3.6 6.456v3.072l2.904-.96L20.52 3.36l-2.928-2.136zm2.904 2.112l-1.8 2.496 2.928.936 6.144-1.992-1.128-3.432zM17.832 12l-2.928.936 1.8 2.496 6.144 1.992 1.128-3.432zm-1.128 3.432l-2.904-.96v3.072l3.792 5.232 2.928-2.136zM13.8 17.544L12 15.072l-1.8 2.472V24h3.6zm-3.6 0v-3.072l-2.904.96L3.48 20.64l2.928 2.136zm-2.904-2.112l1.8-2.496L6.168 12 .024 13.992l1.128 3.432zM6.168 12l2.928-.936-1.8-2.496-6.144-1.992-1.128 3.432zm1.128-3.432l2.904.96V6.456L6.408 1.224 3.48 3.36Z"/></svg>JWT · OAuth</span>
+        <span class="chip"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Socket.io</title><path d="M11.9362.0137a12.1694 12.1694 0 00-2.9748.378C4.2816 1.5547.5678 5.7944.0918 10.6012c-.59 4.5488 1.7079 9.2856 5.6437 11.6345 3.8608 2.4179 9.0926 2.3199 12.8734-.223 3.3969-2.206 5.5118-6.2277 5.3858-10.2845-.058-4.0159-2.31-7.9167-5.7588-9.9796C16.354.5876 14.1431.0047 11.9362.0137zm-.063 1.696c4.9448-.007 9.7886 3.8137 10.2815 8.9245.945 5.6597-3.7528 11.4125-9.4875 11.5795-5.4538.544-10.7245-4.0798-10.8795-9.5566-.407-4.4338 2.5159-8.8346 6.6977-10.2995a9.1126 9.1126 0 013.3878-.647zm5.0908 3.2248c-2.6869 2.0849-5.2598 4.3078-7.8886 6.4567 1.2029.017 2.4118.016 3.6208.01 1.41-2.165 2.8589-4.3008 4.2678-6.4667zm-5.6647 7.6536c-1.41 2.166-2.86 4.3088-4.2699 6.4737 2.693-2.0799 5.2548-4.3198 7.9017-6.4557a255.4132 255.4132 0 00-3.6318-.018z"/></svg>Socket.IO</span>
+        <span class="chip" style="font-style: normal; border-style: dashed;">NestJS · currently learning</span>
+    </div>
+  </section>
+
+  <section class="contact reveal">
+    <h2>Get in touch</h2>
+    <p><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="b5d4ddd8d0d181818080dddaf5d2d8d4dcd99bd6dad8">[email&#160;protected]</a></p>
+    <div class="cta">
+      <a class="btn primary" href="/cdn-cgi/l/email-protection#82e3eaefe7e6b6b6b7b7eaedc2e5efe3ebeeace1edef">Email me</a>
+      <a class="btn" href="https://github.com/ahmedshaban42">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/ahmed-shaban-9896a4242">LinkedIn</a>
+    </div>
+  </section>
+
+  <footer>Projects and links checked November 2026.</footer>
+
+</div>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+</script>
+</body>
+</html>

@@ -7,12 +7,12 @@
 <meta name="description" content="Junior backend developer based in Egypt. I build REST and GraphQL APIs with Node.js, Express and TypeScript. Open to remote roles and relocation.">
 <style>
   :root {
-    --bg: #0b1119;
-    --panel: rgba(22, 30, 41, .82);
+    --bg: #06090c;
+    --panel: rgba(16, 22, 28, .85);
     --panel-solid: #151e29;
     --ink: #eaf1f6;
     --ink-2: #9db0bf;
-    --line: #26323f;
+    --line: #1f2a33;
     --accent: #54c2a5;
     --accent-2: #6ea8fe;
     --accent-ink: #07231c;
@@ -27,10 +27,10 @@
 
   /* animated background */
   .bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: var(--bg); }
-  .blob { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .35; }
+  .blob { position: absolute; border-radius: 50%; filter: blur(110px); opacity: .22; }
   .blob.a { width: 480px; height: 480px; background: #155e4b; top: -120px; left: -120px; animation: drift1 18s ease-in-out infinite alternate; }
-  .blob.b { width: 420px; height: 420px; background: #1d3a6e; bottom: -100px; right: -100px; animation: drift2 22s ease-in-out infinite alternate; }
-  .blob.c { width: 300px; height: 300px; background: #3a2a63; top: 40%; left: 60%; animation: drift1 26s ease-in-out infinite alternate-reverse; }
+  .blob.b { width: 420px; height: 420px; background: #0f4a3a; bottom: -100px; right: -100px; animation: drift2 22s ease-in-out infinite alternate; }
+  .blob.c { width: 300px; height: 300px; background: #0b3a2f; top: 40%; left: 60%; animation: drift1 26s ease-in-out infinite alternate-reverse; }
   @keyframes drift1 { from { transform: translate(0,0) scale(1); } to { transform: translate(90px,60px) scale(1.15); } }
   @keyframes drift2 { from { transform: translate(0,0) scale(1.1); } to { transform: translate(-80px,-70px) scale(1); } }
 
@@ -126,9 +126,69 @@
     .facts, .cards { grid-template-columns: 1fr; }
     section { margin-bottom: 64px; }
   }
+
+  /* intro */
+  #intro { position: fixed; inset: 0; z-index: 100; background: #05080a; display: flex; align-items: center; justify-content: center;
+    animation: introOut .7s 2.7s ease forwards; }
+  @keyframes introOut { to { opacity: 0; visibility: hidden; } }
+  #intro .logo { font-size: clamp(34px, 9vw, 92px); font-weight: 800; letter-spacing: .06em; text-transform: uppercase; display: flex; gap: .02em; flex-wrap: wrap; justify-content: center; padding: 0 16px; }
+  #intro .logo span { display: inline-block; opacity: 0; transform: translateY(40px) scale(.8); filter: blur(8px);
+    animation: letter .7s cubic-bezier(.2,.8,.3,1) forwards; animation-delay: calc(var(--i) * 70ms + .2s);
+    background: linear-gradient(180deg, #fff 10%, var(--accent) 90%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  #intro .logo .sp { width: .4em; }
+  @keyframes letter { to { opacity: 1; transform: none; filter: none; } }
+  #intro .line { position: absolute; left: 50%; top: calc(50% + clamp(30px, 7vw, 64px)); height: 3px; width: 0; background: var(--accent); border-radius: 2px; transform: translateX(-50%);
+    box-shadow: 0 0 24px var(--accent); animation: lineGrow 1s 1.5s ease forwards; }
+  @keyframes lineGrow { to { width: min(60vw, 420px); } }
+  #intro .tagline { position: absolute; left: 0; right: 0; top: calc(50% + clamp(50px, 9vw, 90px)); text-align: center; color: var(--ink-2); letter-spacing: .3em; font-size: 12px; text-transform: uppercase; opacity: 0; animation: letter .6s 1.8s forwards; }
+  body.intro-on { overflow: hidden; }
+
+  /* nav */
+  nav.top { position: fixed; top: 0; left: 0; right: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; padding: 14px 28px;
+    background: rgba(6,9,12,.7); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(31,42,51,.7); }
+  nav.top .brand { font-weight: 800; letter-spacing: .12em; text-transform: uppercase; font-size: 15px; color: var(--ink); text-decoration: none; }
+  nav.top .brand i { font-style: normal; color: var(--accent); }
+  nav.top .links { display: flex; gap: 22px; }
+  nav.top .links a { color: var(--ink-2); text-decoration: none; font-size: 14px; font-weight: 600; transition: color .15s; }
+  nav.top .links a:hover { color: var(--accent); }
+  .hero { padding-top: 96px; }
+
+  /* services */
+  .services { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .svc { position: relative; overflow: hidden; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 26px 22px; min-height: 230px;
+    display: flex; flex-direction: column; gap: 12px; transition: transform .25s ease, background .3s ease, color .3s ease, border-color .3s ease, box-shadow .3s ease; }
+  .svc .n { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .1em; transition: color .3s; }
+  .svc h3 { font-size: 19px; line-height: 1.25; }
+  .svc p { color: var(--ink-2); font-size: 14px; transition: color .3s; }
+  .svc:hover { background: var(--accent); border-color: var(--accent); transform: translateY(-8px); box-shadow: 0 22px 50px -18px rgba(84,194,165,.55); }
+  .svc:hover, .svc:hover h3 { color: var(--accent-ink); }
+  .svc:hover p, .svc:hover .n { color: rgba(7,35,28,.85); }
+
+  /* contact cards */
+  .contact-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .ccard { display: flex; flex-direction: column; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); background: var(--panel); border: 1px solid var(--line);
+    border-radius: 18px; padding: 28px 16px; transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease, background .22s ease; }
+  .ccard svg { width: 30px; height: 30px; fill: var(--accent); transition: transform .22s; }
+  .ccard b { font-size: 16px; }
+  .ccard small { color: var(--ink-2); font-size: 13px; }
+  .ccard:hover { transform: translateY(-6px); border-color: var(--accent); background: rgba(84,194,165,.08); box-shadow: 0 18px 44px -18px rgba(84,194,165,.5); }
+  .ccard:hover svg { transform: scale(1.15); }
+  .contact { background: none; border: 0; padding: 0; backdrop-filter: none; text-align: left; }
+  .contact h2::before { margin-left: 0; }
+  .section-id { scroll-margin-top: 80px; }
+
+  @media (max-width: 900px) { .services, .contact-cards { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 720px) {
+    nav.top { padding: 12px 16px; } nav.top .links { gap: 11px; } nav.top .links a { font-size: 12px; } nav.top .brand { font-size: 12px; letter-spacing: .05em; }
+    .services, .contact-cards { grid-template-columns: 1fr; }
+    .svc { min-height: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { #intro { display: none; } }
 </style>
 </head>
-<body>
+<body class="intro-on" id="top">
+<div id="intro" aria-hidden="true"><div class="logo"><span style="--i:0">A</span><span style="--i:1">H</span><span style="--i:2">M</span><span style="--i:3">E</span><span style="--i:4">D</span><span class="sp"></span><span style="--i:6">S</span><span style="--i:7">H</span><span style="--i:8">A</span><span style="--i:9">B</span><span style="--i:10">A</span><span style="--i:11">N</span></div><div class="line"></div><div class="tagline">Backend Developer</div></div>
+<nav class="top"><a class="brand" href="#top">Ahmed<i>.</i>Shaban</a><div class="links"><a href="#services">Services</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div></nav>
 <div class="bg"><div class="blob a"></div><div class="blob b"></div><div class="blob c"></div></div>
 <div class="wrap">
 
@@ -163,7 +223,18 @@
     </div>
   </section>
 
-  <section class="reveal">
+  <section class="reveal section-id" id="services">
+    <h2>What I do</h2>
+    <p class="sub">Backend work I have actually built</p>
+    <div class="services">
+      <div class="svc"><div class="n">01</div><h3>REST &amp; GraphQL APIs</h3><p>Node.js and Express APIs with clear roles, validation and error handling, in REST and GraphQL.</p></div>
+      <div class="svc"><div class="n">02</div><h3>Databases</h3><p>Data models and queries in MongoDB with Mongoose, and MySQL with Sequelize.</p></div>
+      <div class="svc"><div class="n">03</div><h3>Real-time</h3><p>Live chat and events with Socket.IO, as in my social platform project.</p></div>
+      <div class="svc"><div class="n">04</div><h3>Auth &amp; security</h3><p>JWT, Google OAuth and email OTP sign-in, plus rate limiting and audit logging.</p></div>
+    </div>
+  </section>
+
+  <section class="reveal section-id" id="projects">
     <h2>Projects</h2>
     <p class="sub">Four shipped backend systems, code on GitHub</p>
     <div class="cards">
@@ -229,14 +300,14 @@
     </div>
   </section>
 
-  <section class="contact reveal">
+  <section class="contact reveal section-id" id="contact">
     <h2>Get in touch</h2>
-    <p><a id="eml" href="#contact-email" data-e="ahmed4455ho" data-d="gmail.com" onclick="this.href='mailto:'+this.dataset.e+'@'+this.dataset.d" style="color:var(--ink-2)"></a></p>
-    <div class="cta">
-      <a class="btn primary" href="#contact-email" data-e="ahmed4455ho" data-d="gmail.com" onclick="this.href='mailto:'+this.dataset.e+'@'+this.dataset.d">Email me</a>
-      <a class="btn" href="#whatsapp" data-wa="201094211506" onclick="this.href='https://wa.me/'+this.dataset.wa"><svg aria-hidden="true" style="width:17px;height:17px;fill:currentColor;vertical-align:-3px;margin-right:7px" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>WhatsApp</title><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>WhatsApp</a>
-      <a class="btn" href="https://github.com/ahmedshaban42"><svg aria-hidden="true" style="width:17px;height:17px;fill:currentColor;vertical-align:-3px;margin-right:7px" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>GitHub</title><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a>
-      <a class="btn" href="https://www.linkedin.com/in/ahmed-shaban-9896a4242"><svg aria-hidden="true" style="width:17px;height:17px;fill:currentColor;vertical-align:-3px;margin-right:7px" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>LinkedIn</title><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a>
+    <p class="sub">Open to remote roles and relocation</p>
+    <div class="contact-cards">
+      <a class="ccard" href="#contact-email" data-e="ahmed4455ho" data-d="gmail.com" onclick="this.href='mailto:'+this.dataset.e+'@'+this.dataset.d"><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Email</title><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2.3V17h16V7.3l-8 5.2zM5.2 7 12 11.4 18.8 7z"/></svg><b>Email</b><small>Send me a message</small></a>
+      <a class="ccard" href="#whatsapp" data-wa="201094211506" onclick="this.href='https://wa.me/'+this.dataset.wa"><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>WhatsApp</title><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><b>WhatsApp</b><small>Chat with me</small></a>
+      <a class="ccard" href="https://github.com/ahmedshaban42"><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>GitHub</title><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><b>GitHub</b><small>ahmedshaban42</small></a>
+      <a class="ccard" href="https://www.linkedin.com/in/ahmed-shaban-9896a4242"><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>LinkedIn</title><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><b>LinkedIn</b><small>Ahmed Shaban</small></a>
     </div>
   </section>
 
@@ -249,6 +320,7 @@
 
 </div>
 <script>
+  setTimeout(() => { document.body.classList.remove('intro-on'); const i = document.getElementById('intro'); if (i) i.remove(); }, 3500);
   const io = new IntersectionObserver((entries) => {
     for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
   }, { threshold: 0.12 });
